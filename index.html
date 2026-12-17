@@ -17,9 +17,18 @@
     margin:0;
     font-family:"Segoe UI",Inter,Roboto,system-ui,-apple-system,sans-serif;
     background:#f3f4f6; /* Latar belakang abu-abu terang */
-    color:var(--txt); min-height:100vh;
+    color:var(--txt);
+    min-height:100vh;
+    display:flex;              /* Agar footer selalu di bawah */
+    flex-direction:column;
   }
-  .wrap{max-width:1500px;margin:0 auto;padding:26px 20px 60px}
+  .wrap{
+    max-width:1500px;
+    margin:0 auto;
+    padding:26px 20px 40px;
+    width:100%;
+    flex:1;                    /* Mengisi ruang kosong sebelum footer */
+  }
 
   /* ================= HEADER BARU (MIRIP J&T / POLYTRON) ================= */
   .app-header {
@@ -31,22 +40,21 @@
     margin-bottom: 20px;
     height: 64px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    position: relative; /* Diperlukan untuk pseudo-element garis bawah */
+    position: relative;
   }
 
-  /* ===== GARIS MERAH SEJAJAR DI BAGIAN BAWAH HEADER ===== */
+  /* Garis merah sejajar di bagian bawah header */
   .app-header::after {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
-    height: 4px;                 /* tebal garis */
-    background: #c00000;         /* warna merah tema */
-    border-radius: 0 0 8px 8px;  /* ikut lengkung sudut header */
+    height: 4px;
+    background: #c00000;
+    border-radius: 0 0 8px 8px;
     pointer-events: none;
   }
-  /* ====================================================== */
 
   .logo-box {
     background: #ffffff;
@@ -120,7 +128,7 @@
   .drop{
     border:2px dashed #cbd5e1;
     border-radius:8px;
-    padding:8px 20px; /* Padding diperkecil */
+    padding:8px 20px;
     background:#f8fafc;
     transition:.18s;
     cursor:pointer;
@@ -128,12 +136,12 @@
     align-items:center;
     justify-content:center;
     gap:10px;
-    height:42px; /* Tinggi dikunci sekitar 1 cm */
+    height:42px;
   }
   .drop:hover,.drop.over{border-color:#c00000;background:#fef2f2}
   .drop .ico{font-size:18px;line-height:1;margin:0}
   .drop b{font-size:13px; margin:0;}
-  .drop span{display:none;} /* Teks penjelasan disembunyikan agar ringkas */
+  .drop span{display:none;}
   /* ================================================================= */
 
   input[type=file]{display:none}
@@ -258,20 +266,36 @@
   }
   .settings-note .ico{font-size:16px;line-height:1.2;flex-shrink:0}
 
+  /* ================= FOOTER BAWAH (SEPERTI CONTOH GAMBAR) ================= */
+  .app-footer {
+    width: 100%;
+    background: #262626;          /* Abu-abu gelap */
+    border-top: 4px solid #c00000; /* Garis merah di atas footer */
+    color: #d1d5db;
+    text-align: center;
+    padding: 16px 20px;
+    font-size: 12.5px;
+    letter-spacing: 0.2px;
+    margin-top: auto;
+  }
+  .app-footer b,
+  .app-footer strong {
+    color: #ffffff;
+    font-weight: 700;
+  }
+  /* ======================================================================== */
+
   /* =========================================================================
      TAMPILAN RESPONSIF UNTUK HP / TABLET (LAYAR KECIL)
      ========================================================================= */
   @media (max-width: 768px) {
-    /* Padding layar disesuaikan */
-    .wrap { padding: 12px 10px 40px; }
+    .wrap { padding: 12px 10px 30px; }
 
-    /* Header ditumpuk vertikal */
     .app-header {
       flex-direction: column;
       height: auto;
       border-radius: 10px;
     }
-    /* Garis merah bawah ikut menyesuaikan radius */
     .app-header::after {
       border-radius: 0 0 10px 10px;
     }
@@ -295,7 +319,6 @@
       width: 100%;
     }
 
-    /* Tab Menu bisa di-scroll horizontal */
     .tabs {
       overflow-x: auto;
       padding-bottom: 5px;
@@ -306,9 +329,8 @@
       padding: 10px 16px;
       font-size: 12.5px;
     }
-    .tab .badge { display: none; } /* Sembunyikan badge di HP agar hemat ruang */
+    .tab .badge { display: none; }
 
-    /* Form & Grid 1 Kolom */
     .grid {
       grid-template-columns: 1fr;
     }
@@ -316,7 +338,6 @@
       grid-column: span 1 !important;
     }
 
-    /* Area Upload menyesuaikan */
     .drop {
       height: auto;
       min-height: 50px;
@@ -326,7 +347,6 @@
     }
     .drop span { display: block; font-size: 11px; margin-top: 4px; }
 
-    /* Tombol Export & Hapus memenuhi lebar layar */
     #sheetBox-tap1, #sheetBox-tap2 {
       flex-direction: column;
       align-items: stretch !important;
@@ -345,7 +365,6 @@
       margin-top: 8px;
     }
 
-    /* Action Tombol Filter */
     .actions {
       flex-direction: column;
       align-items: stretch;
@@ -358,15 +377,17 @@
       margin-bottom: 8px;
     }
 
-    /* Statistik Pill */
     .stats { justify-content: center; }
     .pill { font-size: 11px; padding: 5px 12px; }
 
-    /* Kartu TAP 3 */
     .link-grid { grid-template-columns: 1fr; }
 
-    /* Kotak Tabel menyesuaikan tinggi layar HP */
     .tablebox { max-height: 50vh; }
+
+    .app-footer {
+      font-size: 11.5px;
+      padding: 14px 12px;
+    }
   }
 </style>
 </head>
@@ -389,6 +410,11 @@
   <div class="tabs" id="tabsBar"></div>
   <div class="panel-wrap" id="tabPanels"></div>
 </div>
+
+<!-- FOOTER BAWAH SEPERTI CONTOH GAMBAR -->
+<footer class="app-footer">
+  © 2026 <b>POLYTRON KUPANG</b>. Sistem Filter &amp; Extract Penerimaan Transaksi ASA19 &amp; ASA4.
+</footer>
 
 <div class="toast" id="toast"></div>
 
