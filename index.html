@@ -31,7 +31,23 @@
     margin-bottom: 20px;
     height: 64px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    position: relative; /* Diperlukan untuk pseudo-element garis bawah */
   }
+
+  /* ===== GARIS MERAH SEJAJAR DI BAGIAN BAWAH HEADER ===== */
+  .app-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;                 /* tebal garis */
+    background: #c00000;         /* warna merah tema */
+    border-radius: 0 0 8px 8px;  /* ikut lengkung sudut header */
+    pointer-events: none;
+  }
+  /* ====================================================== */
+
   .logo-box {
     background: #ffffff;
     color: #c00000;
@@ -77,14 +93,14 @@
   /* ====================================================================== */
 
   .tabs{display:flex;gap:8px;margin:0 0 -1px;position:relative;z-index:3}
-  
+
   .tab{
     padding:11px 26px;border-radius:12px 12px 0 0;font-size:13.5px;font-weight:600;
     background:#e5e7eb;color:#4b5563;cursor:pointer;
     border:1px solid transparent;border-bottom:none;transition:.18s;user-select:none;
   }
   .tab:hover{background:#d1d5db}
-  
+
   .tab.active{background:#c00000;color:#fff;border-color:#c00000;cursor:default}
   .tab .badge{
     display:inline-block;margin-left:8px;font-size:10.5px;background:#d1d5db;color:#4b5563;
@@ -168,7 +184,7 @@
 
   .tablebox{overflow:auto;max-height:60vh;border:1px solid var(--line);border-radius:12px;background:#fff}
   table{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
-  
+
   thead th{
     position:sticky;top:0;z-index:2;background:#c00000;color:#fff;font-weight:600;
     padding:10px 12px;text-align:left;white-space:nowrap;border-right:1px solid #990000;
@@ -250,101 +266,105 @@
     .wrap { padding: 12px 10px 40px; }
 
     /* Header ditumpuk vertikal */
-    .app-header { 
-      flex-direction: column; 
-      height: auto; 
+    .app-header {
+      flex-direction: column;
+      height: auto;
       border-radius: 10px;
     }
-    .logo-box { 
-      justify-content: center; 
-      padding: 12px; 
+    /* Garis merah bawah ikut menyesuaikan radius */
+    .app-header::after {
+      border-radius: 0 0 10px 10px;
+    }
+    .logo-box {
+      justify-content: center;
+      padding: 12px;
       font-size: 20px;
     }
-    .header-title { 
-      padding: 12px 15px; 
-      justify-content: center; 
-      text-align: center; 
-      white-space: normal; 
-      font-size: 14px; 
+    .header-title {
+      padding: 12px 15px;
+      justify-content: center;
+      text-align: center;
+      white-space: normal;
+      font-size: 14px;
       line-height: 1.4;
     }
-    .header-right { 
-      clip-path: none; 
-      padding: 12px; 
-      justify-content: center; 
+    .header-right {
+      clip-path: none;
+      padding: 12px;
+      justify-content: center;
       width: 100%;
     }
 
     /* Tab Menu bisa di-scroll horizontal */
-    .tabs { 
-      overflow-x: auto; 
+    .tabs {
+      overflow-x: auto;
       padding-bottom: 5px;
       -webkit-overflow-scrolling: touch;
     }
-    .tab { 
-      flex-shrink: 0; 
-      padding: 10px 16px; 
+    .tab {
+      flex-shrink: 0;
+      padding: 10px 16px;
       font-size: 12.5px;
     }
     .tab .badge { display: none; } /* Sembunyikan badge di HP agar hemat ruang */
 
     /* Form & Grid 1 Kolom */
-    .grid { 
-      grid-template-columns: 1fr; 
+    .grid {
+      grid-template-columns: 1fr;
     }
-    .field[style*="grid-column:span 2"] { 
-      grid-column: span 1 !important; 
+    .field[style*="grid-column:span 2"] {
+      grid-column: span 1 !important;
     }
 
     /* Area Upload menyesuaikan */
-    .drop { 
-      height: auto; 
-      min-height: 50px; 
-      padding: 12px; 
-      flex-direction: column; 
-      text-align: center; 
+    .drop {
+      height: auto;
+      min-height: 50px;
+      padding: 12px;
+      flex-direction: column;
+      text-align: center;
     }
     .drop span { display: block; font-size: 11px; margin-top: 4px; }
 
     /* Tombol Export & Hapus memenuhi lebar layar */
-    #sheetBox-tap1, #sheetBox-tap2 { 
-      flex-direction: column; 
-      align-items: stretch !important; 
+    #sheetBox-tap1, #sheetBox-tap2 {
+      flex-direction: column;
+      align-items: stretch !important;
     }
-    #sheetBox-tap1 .field, #sheetBox-tap2 .field { 
-      width: 100%; 
-      max-width: none !important; 
+    #sheetBox-tap1 .field, #sheetBox-tap2 .field {
+      width: 100%;
+      max-width: none !important;
     }
-    #sheetBox-tap1 .actions, #sheetBox-tap2 .actions { 
-      justify-content: center !important; 
-      flex-direction: column; 
+    #sheetBox-tap1 .actions, #sheetBox-tap2 .actions {
+      justify-content: center !important;
+      flex-direction: column;
       width: 100%;
     }
-    #sheetBox-tap1 .actions button, #sheetBox-tap2 .actions button { 
-      width: 100%; 
-      margin-top: 8px; 
+    #sheetBox-tap1 .actions button, #sheetBox-tap2 .actions button {
+      width: 100%;
+      margin-top: 8px;
     }
-    
+
     /* Action Tombol Filter */
-    .actions { 
-      flex-direction: column; 
-      align-items: stretch; 
+    .actions {
+      flex-direction: column;
+      align-items: stretch;
     }
-    .actions button { 
-      width: 100%; 
+    .actions button {
+      width: 100%;
     }
-    .chk { 
-      justify-content: flex-start; 
+    .chk {
+      justify-content: flex-start;
       margin-bottom: 8px;
     }
 
     /* Statistik Pill */
     .stats { justify-content: center; }
     .pill { font-size: 11px; padding: 5px 12px; }
-    
+
     /* Kartu TAP 3 */
     .link-grid { grid-template-columns: 1fr; }
-    
+
     /* Kotak Tabel menyesuaikan tinggi layar HP */
     .tablebox { max-height: 50vh; }
   }
